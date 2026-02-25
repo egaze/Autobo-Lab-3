@@ -1,0 +1,43 @@
+#
+# File: controllers.yaml
+# Project: Lab 3 : Locomotion & Sensing
+# File Created: Saturday, 21st February 2026 6:21:56 PM
+# Author: Eyiram Gaze
+# Email: eyiram.gaze@ashesi.edu.gh
+# Version: 1.0.0
+# Brief: <<brief>>
+# -----
+# Last Modified: Tuesday, 24th February 2026 8:49:28 PM
+# Modified By: Eyiram Gaze
+# -----
+# Copyright ©2026 Eyiram Gaze
+#
+
+controller_manager:
+  ros__parameters:
+    update_rate: 30
+
+    diff_cont:
+      type: diff_drive_controller/DiffDriveController
+
+    joint_broad:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+
+diff_cont:
+  ros__parameters:
+
+    publish_rate: 50.0
+    
+    odom_frame_id: odom
+    enable_odom_tf: true
+    
+    base_frame_id: base_link
+
+    left_wheel_names: ['back_left_wheel_joint', 'front_left_wheel_joint']
+    right_wheel_names: ['back_right_wheel_joint', 'front_right_wheel_joint']
+    wheel_separation: 0.297
+    wheel_radius: 0.06
+
+# joint_broad:
+#   ros__parameters:

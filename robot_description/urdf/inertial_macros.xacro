@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!--
+File: inertial_macros.xacro
+Project: Lab 3 : Locomotion & Sensing
+File Created: Monday, 16th February 2026 11:12:33 AM
+Author: Eyiram Gaze
+Email: eyiram.gaze@ashesi.edu.gh
+Version: 1.0.0
+Brief: <<brief>>
+~~~~~
+Last Modified: Monday, 16th February 2026 2:19:45 PM
+Modified By: Eyiram Gaze
+~~~~~
+Copyright ©2026 Eyiram Gaze
+-->
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="inertial_sphere" params="mass radius *origin">
+        <inertial>
+            <xacro:insert_block name="origin" />
+            <mass value="${mass}" />
+            <inertia ixx="${(2/5) * mass * (radius*radius)}" ixy="0.0" ixz="0.0"
+                iyy="${(2/5) * mass * (radius*radius)}" iyz="0.0"
+                izz="${(2/5) * mass * (radius*radius)}" />
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="inertial_box" params="mass x y z *origin">
+        <inertial>
+            <xacro:insert_block name="origin" />
+            <mass value="${mass}" />
+            <inertia 
+                ixx="${(1/12) * mass * (y*y + z*z)}"      
+                iyy="${(1/12) * mass * (x*x + z*z)}" 
+                izz="${(1/12) * mass * (x*x + y*y)}"
+                
+                ixy="0.0" ixz="0.0" iyz="0.0"/>
+        </inertial>
+    </xacro:macro>
+
+
+    <xacro:macro name="inertial_cylinder" params="mass length radius *origin">
+        <inertial>
+            <xacro:insert_block name="origin" />
+            <mass value="${mass}" />
+            <inertia
+                ixx="${(1/12) * mass * (3*radius*radius + length*length)}"
+                iyy="${(1/12) * mass * (3*radius*radius + length*length)}"
+                izz="${(1/2) * mass * (radius*radius)}"
+                
+                ixy="0.0" ixz="0.0" iyz="0.0" />
+        </inertial>
+    </xacro:macro>
+</robot>
